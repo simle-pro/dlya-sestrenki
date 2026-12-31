@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Для сестрёнки</title>
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Сестрёнка, это тебе">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💗</text></svg>">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Onest:wght@400;500;600&family=Unbounded:wght@600;800&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#fff1f6;--soft:#e2c4dd;--rose:#ff8fb8;--gold:#ffd27a;--lil:#c8a6ff;--mint:#8ff0d0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;position:relative;background:linear-gradient(#0b0626,#1a0b3d 20%,#2b0f4f 42%,#1a0b3d 64%,#3a1560 84%,#7a3a86);color:var(--ink);font:18px/1.6 Onest,system-ui,sans-serif;overflow-x:clip}
+#sky,#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#sky{z-index:0}#fx{z-index:50}
+section{position:relative;z-index:1;padding:clamp(80px,11vw,150px) max(6vw,22px)}
+h1,h2{font-family:Unbounded,Onest,sans-serif;font-weight:800;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,5vw,54px)}
+p{margin:0;text-wrap:pretty}
+.in{max-width:1080px;margin:auto}
+.sub{color:var(--soft);margin-top:16px;max-width:32em}
+button,.go{font:600 17px Onest,system-ui,sans-serif;border:0;cursor:pointer;color:inherit;background:none}
+.go{position:relative;display:inline-block;padding:17px 32px;border-radius:999px;background:linear-gradient(120deg,#ff8fb8,#ffd27a,#ff8fb8);background-size:200% 100%;color:#3a0d2e;text-decoration:none;box-shadow:0 10px 40px -8px #ff8fb899;animation:sheen 4s linear infinite;transition:transform .3s cubic-bezier(.3,1.6,.5,1),box-shadow .3s}
+.go:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 16px 50px -6px #ff8fb8cc}
+.go:disabled{opacity:.6;cursor:default;transform:none}
+@keyframes sheen{to{background-position:-200% 0}}
+:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+#thread{position:absolute;left:0;top:0;z-index:0;pointer-events:none;overflow:visible}
+/* появление при скролле */
+.rv{opacity:0;transform:translateY(40px);filter:blur(10px);transition:opacity 1s,transform 1.1s cubic-bezier(.2,.8,.2,1),filter 1s}
+.rv.vis{opacity:1;transform:none;filter:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none;filter:none}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<svg id="thread" aria-hidden="true"></svg>
+
+<!-- ============ ПРИВЕТ ============ -->
+<style>
+#hello{min-height:100svh;padding:0;display:flex;flex-direction:column;overflow:hidden}
+.top{text-align:center;padding:clamp(48px,10vh,96px) 20px 8px;position:relative;z-index:2}
+.top h1{font-size:clamp(44px,11vw,128px);letter-spacing:-.03em}
+.top h1 span{display:inline-block;background:linear-gradient(100deg,#ff8fb8 20%,#fff1f6 40%,#ffd27a 55%,#ff8fb8 75%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:drop 1.1s cubic-bezier(.2,1.4,.4,1) both,shine 6s linear infinite;animation-delay:calc(var(--i)*90ms),0s;filter:drop-shadow(0 6px 30px #ff8fb855)}
+@keyframes drop{from{opacity:0;transform:translateY(-80px) rotate(-14deg) scale(.6);filter:blur(12px)}}
+@keyframes shine{to{background-position:-300% 0}}
+.top p{text-wrap:balance;font-size:clamp(18px,2.2vw,23px);margin:16px auto 26px;max-width:25em;color:#f3dcef;animation:fadeup 1.2s 1s both}
+.top .go{animation:fadeup 1.2s 1.4s both,sheen 4s linear infinite}
+@keyframes fadeup{from{opacity:0;transform:translateY(24px)}}
+#scene{overflow:visible;flex:1;display:block;width:100%;min-height:320px}
+.moonglow{transform-box:fill-box;transform-origin:center;animation:pulse 5s ease-in-out infinite alternate}
+@keyframes pulse{to{transform:scale(1.15);opacity:.7}}
+.smoke{animation:puff 5s ease-in-out infinite alternate}@keyframes puff{from{transform:translate(-3px,5px)}to{transform:translate(5px,-6px)}}
+.nod{transform-box:fill-box;transform-origin:50% 90%;animation:nod 4s ease-in-out infinite alternate}
+@keyframes nod{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.sway{transform-box:view-box;transform-origin:872px 478px;animation:sway 3.4s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-7deg)}to{transform:rotate(6deg)}}
+.beat{transform-box:fill-box;transform-origin:center;animation:beat 1.2s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.12)}30%{transform:scale(.97)}45%{transform:scale(1.08)}}
+.ff{animation:ff var(--d) ease-in-out infinite alternate;animation-delay:var(--dl)}
+@keyframes ff{0%{transform:translate(0,0);opacity:.2}50%{opacity:1}100%{transform:translate(var(--x),var(--y));opacity:.3}}
+.wave{transform-box:fill-box;transform-origin:20% 90%;animation:wave 1.6s ease-in-out infinite alternate}
+@keyframes wave{from{transform:rotate(-10deg)}to{transform:rotate(18deg)}}
+.blink{transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.scroll-hint{position:absolute;left:50%;bottom:18px;z-index:3;width:26px;height:42px;margin-left:-13px;border:2px solid #ffffff66;border-radius:14px}
+.scroll-hint::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:sh 1.6s infinite}
+@keyframes sh{to{transform:translateY(14px);opacity:0}}
+</style>
+<section id="hello">
+ <div class="top"><h1 id="title" aria-label="Сестрёнка"></h1><p>Где бы ты ни была, в одном окне всегда горит свет для тебя.</p><a class="go" href="#stars">Пойдём, покажу ✨</a></div>
+ <svg id="scene" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Ночь. В окне домика белая зайка, на холме медвежонок с воздушным шариком-сердцем машет ей лапой">
+  <defs>
+   <radialGradient id="mg"><stop stop-color="#ffe6f0" stop-opacity=".55"/><stop offset="1" stop-color="#ffe6f0" stop-opacity="0"/></radialGradient>
+   <radialGradient id="warm"><stop stop-color="#ffd48a" stop-opacity=".8"/><stop offset="1" stop-color="#ffb35c" stop-opacity="0"/></radialGradient>
+   <linearGradient id="win" x2="0" y2="1"><stop stop-color="#ffe9c4"/><stop offset="1" stop-color="#ff9fb0"/></linearGradient>
+   <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#8a5fb0"/><stop offset="1" stop-color="#4a2a72"/></linearGradient>
+   <linearGradient id="roof" x2="0" y2="1"><stop stop-color="#ff7aa8"/><stop offset="1" stop-color="#a8386e"/></linearGradient>
+   <linearGradient id="bal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffb0cc"/><stop offset="1" stop-color="#e2386e"/></linearGradient>
+   <clipPath id="wc"><rect x="-55" y="318" width="110" height="118" rx="8"/></clipPath>
+  </defs>
+  <circle class="moonglow" cx="960" cy="110" r="130" fill="url(#mg)"/>
+  <circle cx="960" cy="110" r="44" fill="#ffeef4"/><circle cx="948" cy="100" r="8" fill="#f3d6e2"/><circle cx="972" cy="122" r="11" fill="#f3d6e2"/><circle cx="975" cy="94" r="5" fill="#f3d6e2"/>
+  <path d="M0 420Q220 330 460 400T900 380t300 20v160H0z" fill="#3a1a66"/>
+  <path d="M0 470Q300 400 620 460t580-20v120H0z" fill="#2a1050"/>
+  <g id="ffs"></g>
+  <!-- домик -->
+  <g transform="translate(420 0)">
+   <ellipse cx="0" cy="516" rx="170" ry="26" fill="url(#warm)" opacity=".7"/>
+   <path d="M38 180h28v70H38z" fill="#5a3482"/><path d="M33 172h38v11H33z" fill="#a8386e"/>
+   <g class="smoke" fill="none" stroke="#e0c4f0" stroke-linecap="round"><path d="M52 164q-14-16 0-32t2-32" stroke-width="9" opacity=".28"/><path d="M54 122q14-16 2-34t8-28" stroke-width="13" opacity=".13"/></g>
+   <path d="M-92 520V292L0 226l92 66v228z" fill="url(#wall)"/>
+   <path d="M-92 292 0 226l92 66v16L0 244-92 308z" fill="#1a0b3d" opacity=".45"/>
+   <path d="M-116 300-6 214q6-5 12 0l110 86-12 14L0 236l-104 78z" fill="url(#roof)"/>
+   <path d="M-116 300-6 214q6-5 12 0l110 86" fill="none" stroke="#ffc2da" stroke-width="3" stroke-linecap="round"/>
+   <circle cx="0" cy="266" r="12" fill="#f6e6ee"/><path d="M0 258c-4-5-11-2-9 3 1 3 9 9 9 9s8-6 9-9c2-5-5-8-9-3z" fill="#ff5c93"/>
+   <circle cx="0" cy="375" r="125" fill="url(#warm)" opacity=".55"/>
+   <rect x="-62" y="311" width="124" height="132" rx="10" fill="#f6e6ee"/>
+   <rect x="-55" y="318" width="110" height="118" rx="8" fill="url(#win)"/>
+   <g clip-path="url(#wc)">
+    <g transform="translate(0 404) scale(.56)"><g class="nod" id="hb"></g></g>
+    <path d="M-55 318h32q-4 54-32 80zM55 318H23q4 54 32 80z" fill="#ff9fc3"/>
+    <path d="M-55 318H55v7H-55z" fill="#a8386e" opacity=".5"/>
+   </g>
+   <rect x="-70" y="440" width="140" height="9" rx="3" fill="#f6e6ee"/>
+   <g id="flowers"></g>
+   <path d="M-26 520v-46q0-16 26-16t26 16v46z" fill="#f6e6ee"/><path d="M-20 520v-44q0-12 20-12t20 12v44z" fill="#a8386e"/><circle cx="12" cy="496" r="2.600" fill="#ffd27a"/>
+  </g>
+  <!-- медвежонок с шариком -->
+  <g class="sway">
+   <path d="M872 478Q840 380 868 262" fill="none" stroke="#fff1f6" stroke-width="2" opacity=".8"/>
+   <g transform="translate(868 232)"><g class="beat"><path d="M0 34C-46 4-50-28-30-40-14-48 0-38 0-26 0-38 14-48 30-40 50-28 46 4 0 34z" fill="url(#bal)"/><path d="M-26-28q8-8 16-4" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/></g></g>
+  </g>
+  <g transform="translate(800 432) scale(.62)" id="hbear"></g>
+  <path d="M0 530Q300 512 600 528t600-8v40H0z" fill="#0b0626"/>
+ </svg>
+ <span class="scroll-hint" aria-hidden="true"></span>
+</section>
+
+<!-- ============ СОЗВЕЗДИЕ ============ -->
+<style>
+#stars .in{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,5vw,70px);align-items:center}
+#say{font:600 clamp(20px,2.6vw,27px)/1.35 Onest,sans-serif;color:var(--gold);min-height:5.6em;margin-top:28px;transition:opacity .3s,transform .3s}
+#say.swap{opacity:0;transform:translateY(8px)}
+#count{display:inline-block;margin-top:18px;padding:6px 14px;border-radius:999px;background:#ffffff14;color:var(--soft);font-size:15px}
+#map{width:100%;height:auto;overflow:visible;display:block}
+.st{cursor:pointer}.st:focus{outline:none}.st:focus-visible .hit{stroke:#ffd27a;stroke-width:2}
+.st .core{fill:#c9a6e8;transition:fill .4s,r .4s}
+.st .ray{fill:#ffd27a;transform-box:fill-box;transform-origin:center;transform:scale(0) rotate(-90deg);transition:transform .8s cubic-bezier(.3,1.7,.5,1)}
+.st .halo{fill:#ffd27a;opacity:0;transform-box:fill-box;transform-origin:center}
+.st.lit .core{fill:#fff}.st.lit .ray{transform:scale(1) rotate(0)}.st.lit .ray{animation:spin 9s linear infinite .8s}
+.st.lit .halo{animation:ring 1s ease-out}
+@keyframes ring{from{opacity:.8;transform:scale(.3)}to{opacity:0;transform:scale(3)}}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.st:not(.lit) .core{animation:tw 1.2s infinite alternate}
+.st:not(.lit):hover .core{fill:#fff}
+@keyframes tw{from{opacity:.35}}
+.seg{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1s cubic-bezier(.6,0,.2,1)}
+.seg.on{stroke-dashoffset:0}
+#heartfill{opacity:0;transition:opacity 2s}
+#face{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.6);transition:opacity 1.6s 1s,transform 1.6s 1s cubic-bezier(.3,1.5,.5,1)}
+.all #heartfill{opacity:1}.all #face{opacity:1;transform:none}
+.all #lines{filter:drop-shadow(0 0 8px #ff8fb8)}
+@media(max-width:780px){#stars .in{grid-template-columns:1fr}#say{min-height:4.2em}}
+</style>
+<section id="stars">
+ <div class="in">
+  <div class="rv"><h2>В небе не хватало одного созвездия</h2><p class="sub">Астрономы его проглядели, а я нет. Зажги все восемь звёзд.</p><span id="count">0 / 8</span><p id="say" aria-live="polite">Нажми на любую звезду.</p></div>
+  <svg id="map" class="rv" viewBox="0 0 520 520" role="group" aria-label="Созвездие из восьми звёзд в форме сердца">
+   <defs><radialGradient id="hf"><stop stop-color="#ff8fb8" stop-opacity=".45"/><stop offset="1" stop-color="#ff8fb8" stop-opacity="0"/></radialGradient></defs>
+   <path id="heartfill" fill="url(#hf)"/>
+   <g id="face"></g>
+   <g id="lines" fill="none" stroke="#ff8fb8" stroke-width="3" stroke-linecap="round"></g>
+   <g id="dots"></g>
+  </svg>
+ </div>
+</section>
+
+<!-- ============ ПРОВЕРКА ============ -->
+<style>
+#test .box{margin-top:44px;display:grid;gap:28px}
+.row{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 4.2em;gap:8px 20px;align-items:center}
+.row b{font:600 20px Unbounded,Onest,sans-serif}
+.row .num{font:800 22px Unbounded,sans-serif;text-align:right;font-variant-numeric:tabular-nums}
+.bar{height:34px;border-radius:999px;background:#ffffff1a;position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;width:4%;border-radius:999px;transition:width 1.4s cubic-bezier(.2,.9,.3,1);overflow:hidden}
+.bar i::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,#ffffff00 0 14px,#ffffff40 14px 26px);background-size:200% 100%;animation:stripes 1s linear infinite}
+@keyframes stripes{to{background-position:-60px 0}}
+.row p{grid-column:2/4;color:var(--soft);min-height:1.6em;transition:opacity .4s}
+.row.shake .bar{animation:shake .5s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+#test .go{margin-top:38px}
+@media(max-width:640px){.row{grid-template-columns:1fr 4em}.row .bar{grid-column:1/3}.row b{grid-row:1}.row .num{grid-row:1;grid-column:2}.row p{grid-column:1/3}}
+</style>
+<section id="test"><div class="in rv">
+ <h2>Проверка на лучшую сестру</h2><p class="sub">Чистая формальность. Результат и так все знают.</p>
+ <div class="box" id="rows"></div><button class="go" id="run">Начать проверку</button>
+</div></section>
+
+<!-- ============ СЛОВА ============ -->
+<style>
+#words{padding-block:0}
+#words p{min-height:66svh;display:grid;align-content:center;max-width:15em;margin:auto;font:600 clamp(27px,5vw,54px)/1.22 Unbounded,Onest,sans-serif;text-wrap:balance}
+#words p:nth-child(2){color:var(--rose);text-align:right}#words p:nth-child(3){color:var(--lil)}#words p:nth-child(4){color:var(--gold);text-align:center}
+#words p span{display:inline;opacity:.08;filter:blur(6px);transition:opacity .7s,filter .7s;transition-delay:calc(var(--i)*70ms)}
+#words p.vis span{opacity:1;filter:none}
+</style>
+<section id="words"><div class="in">
+ <p>Ты у меня одна. Второй такой мир бы просто не выдержал.</p>
+ <p>Я не всегда говорю, как ты мне дорога. Но думаю об этом постоянно.</p>
+ <p>Ты заботишься обо всех. Позволь и о тебе позаботиться.</p>
+ <p>Я не выбирал себе сестру. Но если бы дали выбрать, выбрал бы тебя.</p>
+</div></section>
+
+<!-- ============ ОБНИМАШКА ============ -->
+<style>
+#hug{text-align:center;overflow:hidden}
+#hug .sub{margin-inline:auto}
+#hold{position:relative;width:min(290px,76vw);margin:44px auto 26px;display:block;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;border-radius:40px}
+#hold svg{display:block;width:100%;height:auto;transition:transform .3s cubic-bezier(.3,1.6,.5,1);filter:drop-shadow(0 20px 50px #ff5c9355)}
+#hold:not(.on):not(.full) svg{animation:beat 1.6s ease-in-out infinite}
+#hold.on svg{transform:scale(1.08)}
+#hold.on{animation:jit .12s infinite}
+@keyframes jit{50%{transform:translate(1px,-1px)}}
+.wv{animation:wv 2.4s linear infinite}.wv2{animation:wv 3.6s linear infinite reverse}
+@keyframes wv{to{transform:translateX(-150px)}}
+#pct{position:absolute;left:0;right:0;top:40%;font:800 34px Unbounded,sans-serif;color:#fff;text-shadow:0 2px 12px #a8386e;pointer-events:none}
+#flood{position:absolute;left:50%;top:56%;width:300px;height:300px;margin:-150px;border-radius:50%;background:radial-gradient(closest-side,#ff5c93,#c03a9c 45%,#6b36b088 72%,#6b36b000);transform:scale(0);z-index:-1}
+#done{font:600 clamp(22px,3.2vw,34px)/1.35 Unbounded,Onest,sans-serif;max-width:20em;margin:auto;min-height:4.2em}
+</style>
+<section id="hug"><span id="flood"></span>
+ <div class="rv"><h2>Обнимашка на расстоянии</h2><p class="sub">Нажми на сердце и держи, пока оно не наполнится.</p></div>
+ <button id="hold" aria-label="Обнять: нажми и держи"><svg viewBox="0 0 300 270" aria-hidden="true"><defs><clipPath id="hc"><path d="M150 258C20 172 8 108 24 66 46 10 122 12 150 66c28-54 104-56 126 0 16 42 4 106-126 192z"/></clipPath><linearGradient id="lq" x2="0" y2="1"><stop stop-color="#ffb0cc"/><stop offset="1" stop-color="#e2386e"/></linearGradient></defs><g clip-path="url(#hc)"><rect width="300" height="270" fill="#4a2a8a"/><g id="lvl" transform="translate(0 280)"><path class="wv2" d="M0 6Q37.500-8 75 6T150 6T225 6T300 6T375 6T450 6V300H0z" fill="#ff8fb8" opacity=".55"/><path class="wv" d="M0 0Q37.500-12 75 0T150 0T225 0T300 0T375 0T450 0V300H0z" fill="url(#lq)"/></g><path d="M210 0q120 90-60 270h170V0z" fill="#0b0626" opacity=".16"/></g><path d="M62 78q12-34 46-30" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".6"/></svg><span id="pct"></span></button>
+ <p id="done" aria-live="polite"></p>
+</section>
+
+<!-- ============ ПИСЬМО ============ -->
+<style>
+#letter{perspective:1400px}
+.paper{max-width:760px;margin:auto;position:relative;background:linear-gradient(160deg,#fff6fa,#f6e6ff);color:#3a1440;border-radius:26px 26px 26px 6px;padding:clamp(34px,6vw,66px) clamp(24px,6vw,66px);box-shadow:0 40px 90px -30px #000c,0 0 0 1px #ffffff55 inset;transform-origin:50% 0;transform:rotateX(70deg) translateY(60px);opacity:0;transition:transform 1.4s cubic-bezier(.2,.9,.25,1),opacity 1s}
+.paper.vis{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));opacity:1;transition:transform .6s cubic-bezier(.2,.9,.25,1),opacity 1s}
+.paper::before{content:"";position:absolute;top:-22px;left:50%;width:60px;height:60px;margin-left:-30px;background:radial-gradient(circle at 35% 35%,#ff7aa8,#a8386e);border-radius:50%;box-shadow:0 8px 20px -6px #a8386e}
+.paper::after{content:"♥";position:absolute;top:-10px;left:50%;transform:translateX(-50%);color:#ffe6f0;font-size:26px;line-height:1}
+.paper h2{font-size:clamp(25px,4vw,38px);margin-bottom:22px;color:#a8386e}
+.paper p{font-size:clamp(18px,2.1vw,21px);line-height:1.65;margin-bottom:18px;opacity:0;transform:translateY(14px);transition:opacity .8s,transform .8s;transition-delay:calc(.5s + var(--i)*.35s)}
+.paper.vis p{opacity:1;transform:none}
+.paper .sign{font:700 clamp(36px,6vw,48px)/1.1 Caveat,cursive;color:#c0306b;margin:30px 0 0;clip-path:inset(0 100% 0 0);transition:clip-path 2.4s steps(40) calc(.5s + var(--i)*.35s),opacity .1s calc(.5s + var(--i)*.35s);transform:none}
+.paper.vis .sign{clip-path:inset(0 -5% 0 0)}
+</style>
+<section id="letter"><article class="paper" id="paper">
+ <h2>Сестрёнка, это тебе</h2>
+ <p>Повода нет. Точнее, он есть, и это ты. Я поздравляю тебя с тем, что ты у меня есть. Хотя, если честно, поздравлять тут надо меня.</p>
+ <p>Ты человек, рядом с которым тепло. Ты всегда понимаешь, когда мне плохо, даже если я молчу. Ты терпела мои шутки, мой характер и мои глупости, и всё равно оставалась рядом. За это отдельное спасибо.</p>
+ <p>Ты красивая, умная и самая добрая. И нет, я ничего не прошу взамен. Ну, разве что плов.</p>
+ <p>Если тебе когда-нибудь станет тяжело или одиноко, вспомни: у тебя есть брат, который всегда на твоей стороне. Всегда.</p>
+ <p>Я очень тебя люблю.</p>
+ <p class="sign">От вашего любимого братика Яхё</p>
+</article></section>
+
+<!-- ============ КОНЕЦ ============ -->
+<style>
+#end{padding:40px 0 0;text-align:center;overflow:hidden}
+#end p{color:#f3dcef;margin:14px auto 0;max-width:26em;padding-inline:20px}
+#end h2{padding-inline:20px}
+#end svg{display:block;width:100%;height:clamp(340px,52vw,560px);margin-top:10px}
+.float{animation:flt 4s ease-in infinite;opacity:0}
+@keyframes flt{0%{opacity:0;transform:translateY(0) scale(.4)}20%{opacity:1}100%{opacity:0;transform:translateY(-170px) scale(1.2)}}
+#bye{font:700 clamp(30px,5vw,52px)/1.2 Caveat,cursive;color:var(--gold);padding:10px 20px 30px;text-shadow:0 0 24px #ffd27a77}
+</style>
+<section id="end"><div class="rv"><h2>Зайка и медвежонок. Одна команда</h2><p>Улыбнулась? Всё, миссия выполнена.</p></div>
+ <svg viewBox="0 0 1200 560" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Медвежонок обнимает белую зайку, они сидят рядом на крыше под луной, над ними всплывают сердечки">
+  <circle class="moonglow" cx="600" cy="250" r="235" fill="#ff8fb8" opacity=".18"/>
+  <circle cx="600" cy="250" r="215" fill="#ffe1ec"/><circle cx="600" cy="250" r="215" fill="#ffb0cc" opacity=".35"/>
+  <g id="hearts" fill="#ff5c93"></g>
+  <g id="pair"></g>
+  <path d="M0 560V505L600 452l600 53v55z" fill="#0b0626"/><path d="M0 505 600 452l600 53v14L600 466 0 519z" fill="#a8386e"/>
+ </svg>
+ <p id="bye">От вашего любимого братика Яхё ♥</p>
+</section>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<script>
+{
+const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// ---------- Тексты можно менять здесь ----------
+const NAME='Сестрёнка';
+const STARS=[['Доброта','Ты добрая даже к тем, кто этого не заслужил. Особенно ко мне.'],['Красота','Зеркало просило передать спасибо.'],['Улыбка','Одна твоя улыбка чинит мне целый день.'],['Забота','Ты помнишь, поел ли я, раньше, чем я сам.'],['Ум','Советы у тебя лучше, чем в интернете. И бесплатно.'],['Терпение','Терпеть меня столько лет — это настоящий талант.'],['Сердце','Огромное. Туда помещаемся мы все.'],['Моя сестра','Самое красивое, что можно про тебя сказать.']];
+const FINAL='Созвездие Сестрёнки. Видно из любой точки мира, особенно когда скучаешь.';
+const TEST=[['Красота',100,'#ff8fb8','Проверено. Прибор покраснел.'],['Доброта',100,'#c8a6ff','Шкала закончилась, дорисовали.'],['Забота',100,'#ffd27a','Это уже нечестно по отношению к остальным.'],['Вредность',12,'#8ff0d0','Сначала зашкалило, но я договорился.']];
+const HUG='Дошло? Вот настолько я тебя люблю. И это ещё без подписки.';
+
+// ---------- Персонажи ----------
+const eye=(x)=>`<g transform="translate(${x} 2)"><ellipse rx="20" ry="23" fill="#1c1a4a"/><path d="M-17 7Q0-2 17 7 13 21 0 21T-17 7z" fill="#6f7bf0"/><path d="M-11 14Q0 8 11 14 6 21 0 21t-11-7z" fill="#b9c4ff"/><circle cx="-6" cy="-9" r="8" fill="#fff"/><circle cx="8" cy="6" r="4" fill="#fff"/><circle cx="-8" cy="8" r="2.200" fill="#fff"/></g>`;
+const bunny=`<path d="M-8-44C-44-66-50-128-32-142-8-146 6-92 6-46z" fill="#fff"/><path d="M-12-54C-34-76-38-118-29-128-14-128-4-90-3-52z" fill="#ffbccb"/>
+<path d="M6-48C10-108 34-136 56-128 78-116 82-88 78-72 60-82 48-72 36-42z" fill="#fff"/><path d="M56-128C78-116 82-88 78-72 66-79 56-76 48-64 60-86 64-108 56-128z" fill="#dfe3ff"/><path d="M14-52C20-96 36-120 50-117 58-104 46-76 32-48z" fill="#ffbccb"/>
+<path d="M0-56C36-56 60-34 60-2L68 10 59 14 62 25 51 26C42 42 22 50 0 50S-42 42-51 26L-62 25-59 14-68 10-60-2C-60-34-36-56 0-56z" fill="#fff"/><path d="M60-2L68 10 59 14 62 25 51 26C42 42 22 50 0 50 34 42 50 20 60-2z" fill="#dfe3ff"/>
+<path d="M-14-54Q-10-74 6-72-2-66 0-60 8-72 20-66 10-62 10-50z" fill="#fff"/><path d="M-6-54q4-8 8-8m2 10q3-6 8-8" fill="none" stroke="#ccd2fb" stroke-width="2.500" stroke-linecap="round"/>
+${eye(-28)}${eye(28)}
+<path d="M-48-9l-9-5M-45-16l-7-8M48-9l9-5M45-16l7-8" stroke="#1c1a4a" stroke-width="3.500" stroke-linecap="round"/><path d="M-40-29q10-9 20-5M20-34q10-4 20 5" fill="none" stroke="#aab2ea" stroke-width="3.500" stroke-linecap="round"/>
+<ellipse cx="-45" cy="28" rx="10" ry="6.500" fill="#ff9fb8" opacity=".75"/><ellipse cx="45" cy="28" rx="10" ry="6.500" fill="#ff9fb8" opacity=".75"/>
+<path d="M-6 21Q0 17 6 21 5 27 0 28-5 27-6 21z" fill="#ff7f9f"/><path d="M-12 31Q0 47 12 31z" fill="#e2608f" stroke="#6b5a8f" stroke-width="3" stroke-linecap="round"/>
+<g transform="translate(-26 -50) rotate(-18)"><path d="M0 0C-10-16-26-14-26 0S-10 16 0 0zM0 0C10-16 26-14 26 0S10 16 0 0z" fill="#ff8fb0"/><circle r="6" fill="#e2608f"/></g>`;
+const bearHead=`<circle cx="-46" cy="-46" r="22" fill="#8a5a3c"/><circle cx="46" cy="-46" r="22" fill="#7a4e33"/><circle cx="-46" cy="-46" r="12" fill="#e8b58e"/><circle cx="46" cy="-46" r="12" fill="#e8b58e"/>
+<circle r="60" fill="#a8714a"/><path d="M30-52C52-40 60-20 60 0 60 34 34 60 0 60 40 40 52-8 30-52z" fill="#8e5d3c"/>
+<path d="M-20-48q10-14 26-8" fill="none" stroke="#c48b5e" stroke-width="6" stroke-linecap="round"/>
+<ellipse cx="0" cy="20" rx="30" ry="23" fill="#ecc8a2"/>
+<g class="blink"><ellipse cx="-23" cy="-10" rx="8" ry="9" fill="#1c1230"/><ellipse cx="23" cy="-10" rx="8" ry="9" fill="#1c1230"/><circle cx="-26" cy="-14" r="3" fill="#fff"/><circle cx="20" cy="-14" r="3" fill="#fff"/></g>
+<path d="M-32-28q8-6 16-2M16-30q8-4 16 2" fill="none" stroke="#5a3a25" stroke-width="4" stroke-linecap="round"/>
+<ellipse cx="0" cy="10" rx="11" ry="8" fill="#3a2218"/><ellipse cx="-3" cy="7" rx="4" ry="2.500" fill="#fff" opacity=".5"/>
+<path d="M0 18v8M-12 28q12 10 24 0" fill="none" stroke="#3a2218" stroke-width="3.500" stroke-linecap="round"/>
+<ellipse cx="-40" cy="16" rx="10" ry="6" fill="#ff8fa8" opacity=".55"/><ellipse cx="40" cy="16" rx="10" ry="6" fill="#ff8fa8" opacity=".55"/>`;
+const heart=(x,y,s,c,cls='')=>`<path class="${cls}" transform="translate(${x} ${y}) scale(${s})" d="M0 30C-46 4-50-28-30-40-14-48 0-38 0-26 0-38 14-48 30-40 50-28 46 4 0 30z" fill="${c}"/>`;
+
+// ---------- Заголовок по буквам ----------
+$('title').innerHTML=[...NAME].map((c,i)=>`<span aria-hidden="true" style="--i:${i}">${c}</span>`).join('');
+
+// ---------- Сцена ----------
+$('hb').innerHTML=bunny;
+$('hbear').innerHTML=`<ellipse cx="0" cy="110" rx="70" ry="66" fill="#a8714a"/><ellipse cx="0" cy="122" rx="40" ry="40" fill="#ecc8a2"/><path class="wave" d="M50 80q40-20 66-6" fill="none" stroke="#a8714a" stroke-width="30" stroke-linecap="round"/><path d="M-50 90q-30 20-26 50" fill="none" stroke="#8e5d3c" stroke-width="28" stroke-linecap="round"/>${bearHead}<path d="M-34-94l8-24 10 16 10-22 10 22 10-16 8 24z" fill="#ffd27a" stroke="#e0a43c" stroke-width="3" stroke-linejoin="round" transform="translate(0 30) scale(.7)"/>`;
+$('flowers').innerHTML=[-56,-40,-24,-8,8,24,40,56].map((x,i)=>`<ellipse cx="${x}" cy="${446-(i%2)*3}" rx="9" ry="6" fill="#3f8a63"/>`).join('')+[-50,-32,-14,4,22,40,56].map((x,i)=>`<circle cx="${x}" cy="${440-(i%3)*3}" r="5" fill="${['#ff8fb8','#fff','#ffd27a'][i%3]}"/><circle cx="${x}" cy="${440-(i%3)*3}" r="1.800" fill="#ffe9a8"/>`).join('');
+let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+$('ffs').innerHTML=Array.from({length:22},()=>`<circle class="ff" cx="${(rnd()*1200)|0}" cy="${(330+rnd()*170)|0}" r="${(1.5+rnd()*2).toFixed(1)}" fill="#ffe69a" style="--d:${(3+rnd()*4).toFixed(1)}s;--dl:-${(rnd()*5).toFixed(1)}s;--x:${((rnd()-.5)*80)|0}px;--y:${((rnd()-.5)*60)|0}px;filter:drop-shadow(0 0 4px #ffd27a)"/>`).join('');
+
+// ---------- Финальная пара ----------
+$('pair').innerHTML=`<ellipse cx="720" cy="430" rx="92" ry="86" fill="#a8714a"/><ellipse cx="720" cy="444" rx="52" ry="50" fill="#ecc8a2"/>
+<path d="M446 476q-6-104 64-116 68 8 64 108z" fill="#fff"/><path d="M526 362q50 12 48 106h-36q14-56-12-106z" fill="#dfe3ff"/><ellipse cx="508" cy="430" rx="26" ry="32" fill="#f1f3ff"/>
+<path d="M650 382q-50 -30-104 2" fill="none" stroke="#a8714a" stroke-width="34" stroke-linecap="round"/><path d="M552 372q-10 10 0 22M564 370q-8 10 0 22" fill="none" stroke="#5a3a25" stroke-width="4" stroke-linecap="round"/>
+<g transform="translate(722 270) scale(1.2)"><g class="nod">${bearHead}</g></g><g transform="translate(505 316) scale(1.14) rotate(6)">${bunny}</g>`;
+$('hearts').innerHTML=[[560,160,.5,0],[650,130,.7,1.3],[610,190,.4,2.6],[700,170,.45,.7],[520,200,.35,2]].map(([x,y,s,d])=>`<g style="animation-delay:${d}s" class="float">${heart(x,y,s,'#ff5c93')}</g>`).join('');
+
+// ---------- Звёздное небо (canvas) ----------
+const sky=$('sky'),sx=sky.getContext('2d'),fxc=$('fx'),fx=fxc.getContext('2d');let W,H,D;
+const S=Array.from({length:240},()=>({x:Math.random(),y:Math.random(),z:Math.random(),p:Math.random()*6.28}));
+const size=()=>{D=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;for(const c of [sky,fxc]){c.width=W*D;c.height=H*D}sx.setTransform(D,0,0,D,0,0);fx.setTransform(D,0,0,D,0,0)};size();addEventListener('resize',size);
+let mx=0,my=0,tmx=0,tmy=0;addEventListener('pointermove',e=>{tmx=e.clientX/W-.5;tmy=e.clientY/H-.5},{passive:true});
+let shoot=null,nextShoot=2000;
+const drawSky=t=>{sx.clearRect(0,0,W,H);mx+=(tmx-mx)*.05;my+=(tmy-my)*.05;const sy=scrollY;
+ for(const s of S){const z=.3+s.z*.7,x=((s.x*W-mx*40*z)%W+W)%W,y=((s.y*H-my*30*z-sy*.08*z)%H+H)%H,a=.35+.65*Math.abs(Math.sin(t/1000*(.5+s.z)+s.p));sx.globalAlpha=a*z;sx.fillStyle=s.z>.85?'#ffd9ea':'#fff';sx.beginPath();sx.arc(x,y,.4+z*1.5,0,6.28);sx.fill();if(s.z>.93){sx.globalAlpha=a*.25;sx.fillRect(x-5*z,y-.5,10*z,1);sx.fillRect(x-.5,y-5*z,1,10*z)}}
+ sx.globalAlpha=1;
+ if(!shoot&&t>nextShoot){shoot={x:Math.random()*W*.7+W*.2,y:Math.random()*H*.35,l:0,v:9+Math.random()*6}}
+ if(shoot){shoot.l+=shoot.v;const x=shoot.x-shoot.l,y=shoot.y+shoot.l*.45,g=sx.createLinearGradient(x,y,x+140,y-63);g.addColorStop(0,'#fff');g.addColorStop(1,'#fff0');sx.strokeStyle=g;sx.lineWidth=2;sx.beginPath();sx.moveTo(x,y);sx.lineTo(x+140,y-63);sx.stroke();if(shoot.l>W*.6){shoot=null;nextShoot=t+2500+Math.random()*5000}}};
+
+// ---------- Частицы ----------
+const P=[];const COL=['#ff8fb8','#ffd27a','#c8a6ff','#fff','#8ff0d0','#ff5c93'];
+const burst=(x,y,n,o={})=>{if(still)return;for(let i=0;i<n;i++){const a=Math.random()*6.28,v=(o.speed||5)*(.4+Math.random()*.8);P.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-(o.up||0),g:o.g??.12,dr:o.drag||.97,l:0,m:(o.life||70)*(.6+Math.random()*.6),s:(o.size||6)*(.5+Math.random()),c:o.c||COL[i%COL.length],sh:o.shape||['heart','star','dot'][i%3],r:Math.random()*6,vr:(Math.random()-.5)*.3})}};
+const rockets=[];const launch=()=>{if(still)return;rockets.push({x:W*(.15+Math.random()*.7),y:H,vy:-(9+Math.random()*4),c:COL[(Math.random()*COL.length)|0]})};
+const shape=(p)=>{const s=p.s;fx.save();fx.translate(p.x,p.y);fx.rotate(p.r);fx.fillStyle=p.c;fx.beginPath();
+ if(p.sh==='heart'){fx.moveTo(0,s*.9);fx.bezierCurveTo(-s*1.6,-s*.1,-s*.8,-s*1.4,0,-s*.5);fx.bezierCurveTo(s*.8,-s*1.4,s*1.6,-s*.1,0,s*.9)}
+ else if(p.sh==='star'){for(let i=0;i<10;i++){const r=i%2?s*.45:s,a=i*Math.PI/5;fx.lineTo(Math.sin(a)*r,-Math.cos(a)*r)}}
+ else fx.arc(0,0,s*.45,0,6.28);
+ fx.fill();fx.restore()};
+let lastTrail=0;addEventListener('pointermove',e=>{const n=performance.now();if(e.pointerType==='mouse'&&n-lastTrail>40){lastTrail=n;burst(e.clientX,e.clientY,1,{speed:1,g:.03,life:40,size:4,shape:Math.random()<.5?'star':'dot'})}},{passive:true});
+const drawFx=()=>{fx.clearRect(0,0,W,H);
+ for(let i=rockets.length-1;i>=0;i--){const r=rockets[i];r.y+=r.vy;r.vy+=.15;fx.fillStyle=r.c;fx.globalAlpha=1;fx.beginPath();fx.arc(r.x,r.y,2.5,0,6.28);fx.fill();P.push({x:r.x,y:r.y,vx:0,vy:0,g:0,dr:1,l:0,m:20,s:3,c:'#ffd27a',sh:'dot',r:0,vr:0});if(r.vy>-1){rockets.splice(i,1);burst(r.x,r.y,70,{speed:6,g:.07,drag:.965,life:90,size:5,c:r.c,shape:Math.random()<.4?'heart':'dot'})}}
+ for(let i=P.length-1;i>=0;i--){const p=P[i];p.l++;if(p.l>p.m){P.splice(i,1);continue}p.vx*=p.dr;p.vy=p.vy*p.dr+p.g;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;fx.globalAlpha=Math.min(1,(1-p.l/p.m)*1.6);shape(p)}fx.globalAlpha=1};
+const loop=t=>{drawSky(t);drawFx();requestAnimationFrame(loop)};requestAnimationFrame(loop);
+const at=el=>{const b=el.getBoundingClientRect();return[b.left+b.width/2,b.top+b.height/2]};
+
+// ---------- Появление при скролле ----------
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');if(e.target.id==='paper')io.unobserve(e.target)}}),{threshold:.25});
+document.querySelectorAll('.rv,#words p,#paper').forEach(e=>io.observe(e));
+document.querySelectorAll('#words p').forEach(p=>{p.innerHTML=p.textContent.split(' ').map((w,i)=>`<span style="--i:${i}">${w}</span>`).join(' ')});
+[...$('paper').querySelectorAll('p')].forEach((p,i)=>p.style.setProperty('--i',i));
+
+// ---------- Созвездие-сердце ----------
+const PT=[[260,140],[150,66],[54,150],[96,300],[260,452],[424,300],[466,150],[370,66]];
+$('heartfill').setAttribute('d','M'+PT.map(p=>p.join(' ')).join('L')+'z');
+$('face').innerHTML=`<g transform="translate(260 262) scale(.92)">${bunny}</g>`;
+$('lines').innerHTML=PT.map((p,i)=>{const q=PT[(i+1)%PT.length];return`<path class="seg" pathLength="1" d="M${p.join(' ')}L${q.join(' ')}"/>`}).join('');
+$('dots').innerHTML=PT.map(([x,y],i)=>`<g class="st" role="button" tabindex="0" aria-label="Звезда: ${STARS[i][0]}" transform="translate(${x} ${y})"><circle class="hit" r="36" fill="transparent"/><circle class="halo" r="12"/><path class="ray" d="M0-32Q3-3 32 0 3 3 0 32-3 3-32 0-3-3 0-32z"/><circle class="core" r="8"/></g>`).join('');
+const st=[...document.querySelectorAll('.st')],seg=[...document.querySelectorAll('.seg')];let tm,tm2;
+const say=txt=>{const s=$('say');s.classList.add('swap');clearTimeout(tm2);tm2=setTimeout(()=>{s.textContent=txt;s.classList.remove('swap')},still?0:250)};
+st.forEach((g,i)=>{const f=()=>{clearTimeout(tm);const [x,y]=at(g);burst(x,y,g.classList.contains('lit')?8:22,{speed:4,g:.05,shape:'star',size:7});g.classList.add('lit');say(STARS[i][0]+'. '+STARS[i][1]);
+ seg.forEach((s,k)=>{if(st[k].classList.contains('lit')&&st[(k+1)%st.length].classList.contains('lit'))s.classList.add('on')});
+ const n=st.filter(x=>x.classList.contains('lit')).length;$('count').textContent=n+' / '+st.length;
+ if(n===st.length&&!$('map').classList.contains('all')){$('map').classList.add('all');seg.forEach(s=>s.classList.add('on'));const [hx,hy]=at($('map'));setTimeout(()=>{burst(hx,hy,140,{speed:9,g:.1,life:110,size:8})},600);tm=setTimeout(()=>say(FINAL),3200)}};
+ g.onclick=f;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}});
+
+// ---------- Проверка ----------
+$('rows').innerHTML=TEST.map(([n,,c])=>`<div class="row"><b>${n}</b><div class="bar"><i style="background:${c}"></i></div><span class="num">0%</span><p aria-live="polite"></p></div>`).join('');
+const count=(el,from,to,ms)=>{const t0=performance.now();const s=t=>{const k=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-k,3);el.textContent=Math.round(from+(to-from)*e)+'%';if(k<1)requestAnimationFrame(s)};requestAnimationFrame(s)};
+$('run').onclick=()=>{const r=[...document.querySelectorAll('.row')];$('run').disabled=true;r.forEach((e,i)=>{const bar=e.querySelector('i'),num=e.querySelector('.num'),p=e.querySelector('p');bar.style.width='4%';num.textContent='0%';p.textContent='';
+ setTimeout(()=>{const v=TEST[i][1],last=i===r.length-1;
+  if(last&&!still){bar.style.width='100%';count(num,0,100,1200);setTimeout(()=>{e.classList.add('shake');bar.style.width=v+'%';count(num,100,v,900);p.textContent=TEST[i][3];setTimeout(()=>{e.classList.remove('shake');$('run').disabled=false;$('run').textContent='Проверить ещё раз'},900)},1500)}
+  else{bar.style.width=v+'%';count(num,0,v,1300);setTimeout(()=>{p.textContent=TEST[i][3];if(v===100){const [x,y]=at(num);burst(x,y,26,{speed:5,shape:'heart',size:7})}},1100);if(last){$('run').disabled=false;$('run').textContent='Проверить ещё раз'}}
+ },still?0:400+i*1300)})};
+
+// ---------- Обнимашка ----------
+let v=0,on=0,last=0,full=0,run=0,em=0;const Hd=$('hold');
+const tick=t=>{const d=Math.min(50,t-last);last=t;v=Math.max(0,Math.min(1,v+(on||full?d/2400:-d/1400)));$('lvl').setAttribute('transform',`translate(0 ${280-290*v})`);$('pct').textContent=v>0&&!full?Math.round(v*100)+'%':'';$('flood').style.transform=`scale(${v*1.8})`;
+ if(on&&t-em>70){em=t;const b=Hd.getBoundingClientRect();burst(b.left+b.width*(.2+Math.random()*.6),b.top+b.height*.4,1,{speed:2,up:3,g:-.02,life:80,size:9,shape:'heart',c:COL[(Math.random()*6)|0]})}
+ if(v>=1&&!full){full=1;Hd.classList.add('full');Hd.classList.remove('on');$('flood').style.transition=still?'none':'transform 1.6s ease-out';$('flood').style.transform='scale(3.6)';$('done').textContent=HUG;Hd.setAttribute('aria-label','Обнимашка доставлена');const [x,y]=at(Hd);burst(x,y,180,{speed:11,g:.12,life:120,size:10,shape:'heart'});setTimeout(()=>{launch();launch()},500)}
+ if(!full&&(on||v>0))requestAnimationFrame(tick);else run=0};
+const begin=()=>{if(full)return;on=1;Hd.classList.add('on');if(!run){run=1;last=performance.now();requestAnimationFrame(tick)}},stop=()=>{on=0;Hd.classList.remove('on')};
+Hd.onpointerdown=e=>{Hd.setPointerCapture(e.pointerId);begin()};Hd.onpointerup=Hd.onpointercancel=Hd.onblur=stop;Hd.oncontextmenu=e=>e.preventDefault();
+Hd.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();begin()}};Hd.onkeyup=stop;
+
+// ---------- Письмо: лёгкий 3D-наклон ----------
+const pp=$('paper');pp.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||still)return;const b=pp.getBoundingClientRect();pp.style.setProperty('--ry',((e.clientX-b.left)/b.width-.5)*8+'deg');pp.style.setProperty('--rx',-((e.clientY-b.top)/b.height-.5)*6+'deg')});
+pp.addEventListener('pointerleave',()=>{pp.style.setProperty('--rx','0deg');pp.style.setProperty('--ry','0deg')});
+
+// ---------- Салют в конце ----------
+let fw=null;new IntersectionObserver(([e])=>{if(e.isIntersecting&&!fw){launch();fw=setInterval(()=>{launch();if(Math.random()<.5)setTimeout(launch,300)},1400)}else if(!e.isIntersecting&&fw){clearInterval(fw);fw=null}},{threshold:.4}).observe($('end'));
+
+// ---------- Светящаяся нить через всю страницу ----------
+const T=$('thread');let len=0,pth,head;
+const lay=()=>{const w=document.documentElement.clientWidth,a=$('hello').offsetHeight,b=$('end').offsetTop+60,n=9,s=(b-a)/n;let d=`M${w/2} ${a-30}`,x=w/2;for(let i=0;i<n;i++){const nx=i===n-1?w/2:(i%2?w*.96:w*.04),y=a+s*i;d+=`C${x} ${y+s*.5} ${nx} ${y+s*.5} ${nx} ${y+s}`;x=nx}
+ T.setAttribute('width',w);T.setAttribute('height',b+10);T.innerHTML=`<defs><linearGradient id="tg" gradientUnits="userSpaceOnUse" x1="0" y1="${a}" x2="0" y2="${b}"><stop stop-color="#ff8fb8"/><stop offset=".5" stop-color="#c8a6ff"/><stop offset="1" stop-color="#ffd27a"/></linearGradient></defs><path d="${d}" fill="none" stroke="url(#tg)" stroke-width="3" stroke-linecap="round" opacity=".55"/><g><circle r="14" fill="#ffd27a" opacity=".25"/><circle r="5" fill="#fff"/></g>`;
+ pth=T.querySelector('path');head=T.querySelector('g');len=pth.getTotalLength();pth.style.strokeDasharray=len;draw()};
+const draw=()=>{if(!pth)return;const h=document.documentElement,a=$('hello').offsetHeight,b=$('end').offsetTop,q=still?1:Math.max(0,Math.min(1,(h.scrollTop+innerHeight*.75-a)/(b-a)));pth.style.strokeDashoffset=len*(1-q);const pt=pth.getPointAtLength(len*q);head.setAttribute('transform',`translate(${pt.x} ${pt.y})`);head.style.opacity=q>0&&q<1?1:0};
+new ResizeObserver(lay).observe(document.body);addEventListener('scroll',draw,{passive:true});
+}
+</script>
+</body>
+</html>
